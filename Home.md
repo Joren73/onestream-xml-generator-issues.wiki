@@ -13,6 +13,8 @@ New to OneStream Code Utility? Start here:
 
 ### Getting Started
 - [Installation & Setup](Installation-Setup)
+- [OneStream Setup Guide](OneStream-Setup)
+- [OneStream Components Guide](OneStream-Components)
 - [Quick Start Guide](Installation-Setup#quick-start)
 - [System Requirements](Installation-Setup#prerequisites)
 - [First Project Setup](Installation-Setup#initial-setup)
