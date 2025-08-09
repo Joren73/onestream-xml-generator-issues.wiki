@@ -51,11 +51,11 @@ New to OneStream Code Utility? Start here:
 - **Error Monitoring**: Real-time error log viewing and filtering
 - **Rule Synchronization**: Bi-directional sync between local files and OneStream
 
-### For Teams
-- **Collaboration**: Work together using standard Git workflows
-- **Code Reviews**: Review changes before deploying to production
-- **Backup & Recovery**: Never lose work with Git history
+### For Development Teams
+- **Version Control**: Track all changes with Git
+- **Backup & Recovery**: Never lose work with version history
 - **Environment Management**: Easily switch between dev/test/prod
+- **Standardization**: Consistent project structure
 
 ### For Organizations
 - **Compliance**: Track all changes with audit trails
@@ -145,10 +145,6 @@ Keep local files in sync with OneStream database:
 
 [View Full Changelog →](https://github.com/onpointepm/onestream-code-utility/releases)
 
-## 🤝 Contributing
-
-We welcome contributions! Please see our [Contributing Guide](https://github.com/onpointepm/onestream-code-utility/blob/main/CONTRIBUTING.md) for details.
-
 ## 📝 License
 
 OneStream Code Utility uses a dual-license model:
@@ -168,27 +164,6 @@ OneStream Code Utility uses a dual-license model:
 - [GitHub Discussions](https://github.com/onpointepm/onestream-code-utility/discussions) - Ask questions and share tips
 - [GitHub Issues](https://github.com/onpointepm/onestream-code-utility/issues) - Report bugs or request features
 
-### Premium Support
-- Email: support@onpointepm.co
-- Response time: Within 24 hours
-- Available for licensed users
-
-## 🎓 Learning Resources
-
-### Video Tutorials
-- [Getting Started (10 min)](https://youtube.com/watch?v=...)
-- [Advanced SQL Queries (15 min)](https://youtube.com/watch?v=...)
-- [Git Workflow Best Practices (20 min)](https://youtube.com/watch?v=...)
-
-### Sample Projects
-- [Basic Rule Management](https://github.com/onpointepm/samples/basic)
-- [Advanced SQL Queries](https://github.com/onpointepm/samples/sql)
-- [Team Collaboration Setup](https://github.com/onpointepm/samples/team)
-
-### Webinars
-- Monthly user group meetings
-- Feature deep-dives
-- Best practices sessions
 
 ---
 
