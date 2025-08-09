@@ -17,26 +17,32 @@ Start with a 14-day free trial to explore all premium features.
 
 ```
 Command: OneStream: Start Free Trial
-Enter email → Receive trial key → Automatic activation
+Enter email → Stripe checkout → Trial begins
 ```
 
 #### Trial Features
 - Full premium access for 14 days
-- No credit card required
-- All features unlocked
-- Automatic conversion to free after trial
+- Credit card required for trial (via Stripe)
+- No charges during 14-day trial period
+- Cancel anytime without charges
+- Automatic conversion to paid subscription after trial
+- Managed securely through Stripe payment processing
 
 ### Purchase License
 
-#### License Types
-| Type | Duration | Price | Best For |
-|------|----------|-------|----------|
-| Monthly | 30 days | $29 | Short projects |
-| Annual | 365 days | $299 | Regular users |
-| Perpetual | Forever | $999 | Enterprise teams |
+#### License Type
+| Type | Duration | Price | Details |
+|------|----------|-------|---------|
+| Per User | Monthly | $4.95/month | Billed monthly via Stripe |
+
+- Simple per-user licensing
+- Monthly subscription
+- Cancel anytime
+- Secure payment via Stripe
+- Automatic renewal
 
 #### Activation Steps
-1. Purchase at [onpointepm.co/onestream-utility](https://onpointepm.co)
+1. Purchase at [OneStream Code Utility Pricing](https://vscode-license.onpointepm.co/pricing)
 2. Receive license key via email
 3. Run: "OneStream: Activate License"
 4. Enter key: `XXXXXX-XXXXXX-XXXXXX-XXXXXX`
@@ -465,6 +471,6 @@ Optimize this OneStream SQL query:
 
 ---
 
-**Ready to upgrade?** [Start Free Trial](Commands-Reference#start-free-trial) or [Purchase License](https://onpointepm.co)
+**Ready to upgrade?** [Start Free Trial](Commands-Reference#start-free-trial) or [Purchase License](https://vscode-license.onpointepm.co/pricing)
 
-**Need help?** Visit [FAQ](FAQ) or [Community Support](https://github.com/onpointepm/onestream-code-utility/discussions)
+**Need help?** Visit [FAQ](FAQ) or [Report an Issue](https://github.com/Joren73/onestream-xml-generator-issues/issues)

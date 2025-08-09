@@ -59,9 +59,11 @@ Yes, current free features will always remain free. New features may be added as
 
 ### How does the free trial work?
 - 14-day full access to all premium features
-- No credit card required
-- Automatically reverts to free after trial
-- One trial per user
+- Credit card required (managed via Stripe)
+- No charges during trial period
+- Cancel anytime during trial
+- Automatically converts to paid subscription after trial
+- Can downgrade to free version before trial ends
 
 ### Can I share a premium license?
 No, licenses are per-user and non-transferable. Team licenses are available for organizations.
@@ -234,21 +236,21 @@ Large XML files take time to parse. Progress is shown in the status bar. Import 
 ## Support Questions
 
 ### How do I report a bug?
-Create an issue on the GitHub repository with:
+Create an issue on the [GitHub Issues page](https://github.com/Joren73/onestream-xml-generator-issues/issues) with:
 - Extension version
 - VS Code version
 - Error messages
 - Steps to reproduce
 
 ### Is there documentation?
-Yes, comprehensive documentation is available in the GitHub Wiki.
+Yes, comprehensive documentation is available in this wiki.
 
 ### Can I request features?
-Yes, submit feature requests through GitHub Issues.
+Yes, submit feature requests through [GitHub Issues](https://github.com/Joren73/onestream-xml-generator-issues/issues).
 
 ### Is there community support?
-Check GitHub Discussions for community help and tips.
+Yes, get help through [GitHub Issues](https://github.com/Joren73/onestream-xml-generator-issues/issues) for questions and support.
 
 ---
 
-**Still have questions?** Check [Troubleshooting](Troubleshooting) or visit [GitHub Discussions](https://github.com/onpointepm/onestream-code-utility/discussions)
+**Still have questions?** Check [Troubleshooting](Troubleshooting) or [Report an Issue](https://github.com/Joren73/onestream-xml-generator-issues/issues)

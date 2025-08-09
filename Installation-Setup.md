@@ -413,8 +413,8 @@ Manage multiple environments:
   - [First Project Setup (10 min)](https://youtube.com/...)
 
 - **Sample Projects**
-  - [Download Starter Project](https://github.com/onpointepm/samples)
-  - [Example Business Rules](https://github.com/onpointepm/examples)
+  - Use the built-in project setup commands
+  - Create templates from existing rules
 
 - **Documentation**
   - [Complete Feature Guide](Free-Features)

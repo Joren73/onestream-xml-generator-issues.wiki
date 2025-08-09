@@ -464,4 +464,4 @@ When reporting bugs, include:
 
 ---
 
-**Still need help?** Check [FAQ](FAQ) or post in [GitHub Issues](https://github.com/onpointepm/onestream-code-utility/issues)
+**Still need help?** Check [FAQ](FAQ) or post in [GitHub Issues](https://github.com/Joren73/onestream-xml-generator-issues/issues)

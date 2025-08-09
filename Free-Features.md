@@ -526,4 +526,4 @@ End Namespace
 - [Learn Git Integration](Git-Integration) for team collaboration
 - [View Commands Reference](Commands-Reference) for all available commands
 
-**Need Help?** Check our [FAQ](FAQ) or visit [Community Support](https://github.com/onpointepm/onestream-code-utility/discussions)
+**Need Help?** Check our [FAQ](FAQ) or [Report an Issue](https://github.com/Joren73/onestream-xml-generator-issues/issues)

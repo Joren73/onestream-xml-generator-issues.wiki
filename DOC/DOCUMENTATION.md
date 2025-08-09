@@ -766,7 +766,7 @@ View logs:
 1. **Documentation**: GitHub Wiki
 2. **Issues**: GitHub Issues page
 3. **Community**: GitHub Discussions
-4. **Email**: support@onpointepm.co (premium)
+4. **Support**: [GitHub Issues](https://github.com/Joren73/onestream-xml-generator-issues/issues)
 
 ---
 

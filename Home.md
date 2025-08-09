@@ -40,8 +40,7 @@ New to OneStream Code Utility? Start here:
 ### Support
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
-- [Community Support](https://github.com/onpointepm/onestream-code-utility/discussions)
-- [Report Issues](https://github.com/onpointepm/onestream-code-utility/issues)
+- [Report Issues](https://github.com/Joren73/onestream-xml-generator-issues/issues)
 
 ## 🎯 Key Benefits
 
@@ -131,7 +130,7 @@ Keep local files in sync with OneStream database:
 ## 📈 Version History
 
 ### Latest Release: v5.0.0
-- Free trial system with 14-day evaluation
+- Free trial system with 14-day evaluation (credit card required via Stripe)
 - Enhanced connection validation
 - Improved error handling
 - Performance optimizations
@@ -143,13 +142,13 @@ Keep local files in sync with OneStream database:
 - **v2.5.0**: Assembly support
 - **v2.0.0**: Sync capabilities
 
-[View Full Changelog →](https://github.com/onpointepm/onestream-code-utility/releases)
+[View Latest Version →](https://marketplace.visualstudio.com/items?itemName=onestream-code-utility)
 
 ## 📝 License
 
 OneStream Code Utility uses a dual-license model:
 - **Free Features**: Available to all users
-- **Premium Features**: Require license activation
+- **Premium Features**: $4.95/month per user (14-day trial available)
 
 [Start Free Trial →](Commands-Reference#license-commands)
 
@@ -161,14 +160,4 @@ OneStream Code Utility uses a dual-license model:
 - Review [Troubleshooting](Troubleshooting) for issue resolution
 
 ### Community
-- [GitHub Discussions](https://github.com/onpointepm/onestream-code-utility/discussions) - Ask questions and share tips
-- [GitHub Issues](https://github.com/onpointepm/onestream-code-utility/issues) - Report bugs or request features
-
-
----
-
-**Ready to get started?** → [Installation & Setup](Installation-Setup)
-
-**Questions?** → [FAQ](FAQ) | [Community Support](https://github.com/onpointepm/onestream-code-utility/discussions)
-
-**Found a bug?** → [Report an Issue](https://github.com/onpointepm/onestream-code-utility/issues/new)
+- [GitHub Issues](https://github.com/Joren73/onestream-xml-generator-issues/issues) - Report bugs or request features
