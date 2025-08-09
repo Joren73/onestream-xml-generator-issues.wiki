@@ -66,49 +66,68 @@ Allows: Move to different machine
 
 ### Adding Connections
 
-Create secure connections to OneStream environments.
+Create and manage secure connections to OneStream environments through the Connections panel.
+
+#### Connection Process
+1. Click connection status bar item or open Connections panel
+2. Click "Add Connection" button
+3. Enter required connection information
+4. Test connection to verify
+5. Set as active connection if desired
 
 #### Required Information
-| Field | Description | Where to Find |
-|-------|-------------|---------------|
-| Name | Display name | Your choice |
-| Base URL | Server address | OneStream login URL |
-| Application | App name | OneStream app selector |
-| Bearer Token | Auth token | Browser dev tools |
+
+| Field | Description | Required |
+|-------|-------------|----------|
+| **Name** | Display name for connection | Yes |
+| **Base URL** | OneStream server (https://server) | Yes |
+| **Application Name** | OneStream application | Yes |
+| **Bearer Token** | Authentication token | Yes |
+| **Environment** | dev/test/prod (for indicators) | Optional |
+| **Token Expiry** | Token expiration date | Optional |
+| **Framework Connection** | Use Framework database | Optional |
 
 ### Obtaining Bearer Token
 
-#### Method 1: Browser Developer Tools
-1. Login to OneStream
-2. Press F12 (Developer Tools)
-3. Navigate to Network tab
-4. Perform any action in OneStream
-5. Find request with Authorization header
-6. Copy bearer token value
+Bearer tokens must be obtained directly from OneStream - the extension does not generate tokens.
 
-#### Method 2: OneStream API
-```javascript
-// In browser console while logged into OneStream
-copy(localStorage.getItem('bearerToken'))
-```
+#### Token Requirements
+- **Source**: Must be obtained from OneStream
+- **Format**: Standard bearer token format
+- **Duration**: Depends on OneStream configuration
+- **Renewal**: Manual renewal required when expired
+
+#### Token Management
+- Extension tracks expiry if provided
+- Notifies when token is expired
+- No automatic refresh capability
+- Must manually update token
 
 ### Connection Security
 
 #### Token Storage
-- Encrypted locally using system keychain
-- Never transmitted to third parties
-- No cloud storage
-- Direct OneStream connection only
+- **Encryption**: Tokens encrypted locally using machine ID
+- **Location**: Stored in `.onestream-metadata/connections.json`
+- **Scope**: Local to machine only
+- **No cloud storage**: Never transmitted to third parties
 
 #### Security Features
-- HTTPS only connections
-- Token expiration monitoring
-- Automatic token refresh reminders
-- Environment indicators (Dev/Test/Prod)
+- **HTTPS only**: All connections use HTTPS
+- **Direct connection**: Connects directly to OneStream
+- **No proxy storage**: Credentials not stored externally
+- **Authorization header**: Sent as `Bearer [token]` with requests
 
 ### Multiple Environments
 
 Manage development, testing, and production connections.
+
+#### Multiple Connection Support
+- **Unlimited connections**: Add as many as needed
+- **Quick switching**: Click connection in panel to set active
+- **Environment indicators**:
+  - 🟢 Development (green)
+  - 🟡 Test (yellow)
+  - 🔴 Production (red)
 
 #### Environment Setup
 ```json

@@ -1,8 +1,9 @@
 # SQL Query Editor (Premium Feature)
 
-The SQL Query Editor enables direct database access to OneStream, allowing developers to execute queries, analyze data, and troubleshoot issues without leaving VS Code.
+The SQL Query Editor enables direct database access to OneStream for executing queries and analyzing data without leaving VS Code/Cursor.
 
 ## Table of Contents
+- [Overview](#overview)
 - [Opening the Editor](#opening-the-editor)
 - [Editor Features](#editor-features)
 - [Database Connections](#database-connections)
@@ -12,9 +13,22 @@ The SQL Query Editor enables direct database access to OneStream, allowing devel
 - [Performance Tips](#performance-tips)
 - [Limitations](#limitations)
 
+## Overview
+
+The SQL Query Editor provides a powerful interface for querying OneStream databases directly from your development environment. It features SQL syntax highlighting, IntelliSense for table names, query history, and multiple export formats.
+
+### Key Features
+- Direct connection to OneStream Framework and Application databases
+- SQL IntelliSense auto-completion for table names
+- Query history with connection-specific filtering
+- Multiple result set support
+- Export to CSV, Excel, JSON, or clipboard
+- Configurable timeout and result limits
+
 ## Opening the Editor
 
 ### Access Methods
+
 1. **Command Palette**
    ```
    Ctrl+Shift+P → OneStream: Open SQL Query Editor
@@ -24,411 +38,242 @@ The SQL Query Editor enables direct database access to OneStream, allowing devel
    - Windows/Linux: `Ctrl+Shift+Q`
    - macOS: `Cmd+Shift+Q`
 
-3. **Status Bar**
-   - Click SQL icon in status bar
-
-4. **Context Menu**
-   - Right-click in editor → "Open SQL Query Editor"
+3. **Toolbar Button**
+   - Click the SQL icon in the editor toolbar
 
 ## Editor Features
 
+### Interface Layout
+- **Webview panel** with Monaco editor
+- **Split view**: Query editor on top, results on bottom
+- **Connection selector** dropdown for switching between connections
+- **Execute button** and keyboard shortcuts for running queries
+
 ### IntelliSense Support
-
-The editor provides intelligent code completion for:
-
-#### Table Names
-- Automatic suggestion of OneStream tables
-- Framework and application tables
-- Custom table detection
-
-#### Column Names
-- Context-aware column suggestions
-- Data type information
-- Primary key indicators
-
-#### SQL Functions
-- OneStream-specific functions
-- Standard SQL functions
-- Aggregate functions
-
-### Syntax Highlighting
-
-Full SQL syntax highlighting with:
-- Keywords in blue
-- Strings in red
-- Comments in green
-- Functions in purple
-- Numbers in orange
-
-### Multiple Result Sets
-
-Handle multiple query results:
-- Tabbed result view
-- Independent result sets
-- Switch between results
-- Export individual sets
+- **Table name auto-completion**: Fetches schema from connected database
+- **SQL syntax highlighting**: Full syntax coloring for SQL keywords
+- **Schema caching**: Improves performance for repeated queries
 
 ### Query History
+- **Automatic saving**: All executed queries are saved locally
+- **Connection filtering**: View history specific to each connection
+- **Quick re-run**: Select and execute previous queries
+- **Searchable**: Filter history by query content
 
-Access previously executed queries:
-- Last 50 queries saved
-- Search history
-- Quick re-execute
-- Edit and run
+### Multiple Result Sets
+- Displays multiple result grids for batch queries
+- Each result set in separate tab
+- Independent scrolling and export for each set
 
 ## Database Connections
 
 ### Available Databases
 
-| Database | Description | Tables | Access |
-|----------|-------------|--------|--------|
-| Framework | System database | System tables, Users, Security | Read-only |
-| Application | App database | Business rules, Data, Members | Read-only |
-| Stage | Staging area | Import tables, Temp data | Read/Write* |
-| External | Custom DBs | User-defined | Configured |
+| Database | Description | Access Level |
+|----------|-------------|--------------|
+| Framework Database | OneStream system database | Based on user permissions |
+| Application Database | Application-specific data | Based on user permissions |
+| External Databases | If configured in OneStream | Based on configuration |
 
-*Based on user permissions
+### Connection Configuration
 
-### Connection String
+Connections are configured via the Connection Management panel with these settings:
+- **Framework Connection**: Toggle with `isFrameworkConnection` flag
+- **Database Selection**: Automatic based on connection type
+- **Permissions**: Inherited from OneStream user account
 
-Automatically configured from your OneStream connection:
-```sql
--- Connection established to:
--- Server: your-onestream-server
--- Database: OneStream_AppName
--- Authentication: Bearer token
-```
+### Authentication
+
+- **Bearer Token Required**: Must be obtained from OneStream
+- **Token Storage**: Encrypted locally in `.onestream-metadata/connections.json`
+- **Authorization Header**: Sent as `Bearer [token]` with each request
 
 ## Writing Queries
 
-### Basic Query Structure
+### SQL Constraints
 
-```sql
--- Simple SELECT query
-SELECT 
-    Name,
-    BusinessRuleType,
-    TimeModified
-FROM BusinessRule
-WHERE IsEncrypted = 0
-ORDER BY TimeModified DESC
-```
+**Important OneStream SQL Limitations:**
+- ❌ **NO PRINT statements** - Not supported by OneStream API
+- ❌ **NO GO statements** - Cannot use batch separators
+- ✅ **All output via SELECT** - Results must be returned as datasets
 
-### Using Table Hints
+### Supported Operations
 
-```sql
--- Use NOLOCK for read operations
-SELECT * 
-FROM ErrorLog WITH (NOLOCK)
-WHERE ErrorTime > DATEADD(hour, -1, GETDATE())
-```
+| Operation | Support | Notes |
+|-----------|---------|-------|
+| SELECT | ✅ Full | Complete support with all clauses |
+| INSERT | ✅ With permissions | Requires write access |
+| UPDATE | ✅ With permissions | Requires write access |
+| DELETE | ✅ With permissions | Requires write access |
+| EXECUTE | ✅ Stored procedures | Can execute OneStream procedures |
 
-### Joining Tables
+### Query Limits
 
-```sql
--- Join multiple tables
-SELECT 
-    br.Name AS RuleName,
-    br.BusinessRuleType,
-    u.UserName AS ModifiedBy,
-    br.TimeModified
-FROM BusinessRule br WITH (NOLOCK)
-INNER JOIN Users u WITH (NOLOCK) 
-    ON br.ModifiedByUserID = u.UserID
-WHERE br.IsEncrypted = 0
-```
+- **Timeout**: Default 120 seconds (configurable 30-600 seconds)
+- **Max Rows**: Default 1000 (configurable via settings)
+- **Result Size**: Limited by available memory
 
 ## Query Examples
 
-### Business Rules Queries
+### Basic Queries
 
-#### List All Business Rules
 ```sql
-SELECT 
-    Name,
-    BusinessRuleType,
-    CASE 
-        WHEN IsEncrypted = 1 THEN 'Encrypted'
-        ELSE 'Unencrypted'
-    END AS EncryptionStatus,
+-- Get recent business rules
+SELECT TOP 100 
+    Name, 
+    BusinessRuleType, 
     TimeModified,
-    ModifiedByUserName
-FROM BusinessRule
-ORDER BY BusinessRuleType, Name
-```
-
-#### Find Recently Modified Rules
-```sql
-SELECT TOP 20
-    Name,
-    BusinessRuleType,
-    TimeModified,
-    ModifiedByUserName
+    IsEncrypted
 FROM BusinessRule
 WHERE TimeModified > DATEADD(day, -7, GETDATE())
 ORDER BY TimeModified DESC
-```
 
-#### Search Rule Content
-```sql
+-- Check user permissions
 SELECT 
-    Name,
-    BusinessRuleType
-FROM BusinessRule
-WHERE SourceCode LIKE '%SearchTerm%'
-    AND IsEncrypted = 0
-```
+    u.UserName,
+    sg.Name as SecurityGroup,
+    r.Name as Role
+FROM SecUser u
+    JOIN SecUserGroup ug ON u.UniqueID = ug.UserID
+    JOIN SecGroup sg ON ug.GroupID = sg.UniqueID
+    JOIN SecGroupRole gr ON sg.UniqueID = gr.GroupID
+    JOIN SecRole r ON gr.RoleID = r.UniqueID
+WHERE u.UserName = 'current_user'
 
-### Error Log Queries
-
-#### Recent Errors Summary
-```sql
-SELECT 
-    CONVERT(DATE, ErrorTime) as ErrorDate,
-    COUNT(*) as ErrorCount,
-    COUNT(DISTINCT UserName) as UsersAffected
-FROM ErrorLog WITH (NOLOCK)
-WHERE ErrorTime > DATEADD(day, -30, GETDATE())
-GROUP BY CONVERT(DATE, ErrorTime)
-ORDER BY ErrorDate DESC
-```
-
-#### User Error Analysis
-```sql
-SELECT 
-    UserName,
-    ErrorLevel,
-    COUNT(*) as ErrorCount,
-    MAX(ErrorTime) as LastError
-FROM ErrorLog WITH (NOLOCK)
-WHERE ErrorTime > DATEADD(day, -7, GETDATE())
-GROUP BY UserName, ErrorLevel
-HAVING COUNT(*) > 5
-ORDER BY ErrorCount DESC
-```
-
-#### Critical Errors Detail
-```sql
+-- Error log analysis
 SELECT TOP 50
     ErrorTime,
-    UserName,
     ErrorLevel,
-    ErrorMessage,
-    StackTrace
-FROM ErrorLog WITH (NOLOCK)
-WHERE ErrorLevel = 3  -- Critical
+    Description,
+    UserName,
+    ApplicationName
+FROM ErrorLog
+WHERE ErrorLevel >= 2  -- Errors and Critical only
     AND ErrorTime > DATEADD(hour, -24, GETDATE())
 ORDER BY ErrorTime DESC
 ```
 
-### Performance Queries
+### OneStream-Specific Queries
 
-#### Long Running Processes
 ```sql
+-- Get workflow status
 SELECT 
-    ProcessName,
-    StartTime,
-    EndTime,
-    DATEDIFF(second, StartTime, EndTime) as DurationSeconds,
-    UserName,
-    Status
-FROM ProcessLog
-WHERE StartTime > DATEADD(day, -1, GETDATE())
-    AND DATEDIFF(second, StartTime, EndTime) > 60
-ORDER BY DurationSeconds DESC
-```
+    w.Name as WorkflowName,
+    wp.Name as ProfileName,
+    ws.Status,
+    ws.LastExecutedTime
+FROM WorkflowProfile wp
+    JOIN Workflow w ON wp.WorkflowID = w.UniqueID
+    JOIN WorkflowStatus ws ON wp.UniqueID = ws.ProfileID
+ORDER BY ws.LastExecutedTime DESC
 
-#### Database Size Analysis
-```sql
-SELECT 
-    t.name AS TableName,
-    p.rows AS RowCount,
-    SUM(a.total_pages) * 8 AS TotalSpaceKB,
-    SUM(a.used_pages) * 8 AS UsedSpaceKB
-FROM sys.tables t
-INNER JOIN sys.indexes i ON t.object_id = i.object_id
-INNER JOIN sys.partitions p ON i.object_id = p.object_id 
-    AND i.index_id = p.index_id
-INNER JOIN sys.allocation_units a ON p.partition_id = a.container_id
-WHERE t.is_ms_shipped = 0
-GROUP BY t.name, p.rows
-ORDER BY TotalSpaceKB DESC
-```
-
-### Data Queries
-
-#### Member Information
-```sql
-SELECT 
-    MemberName,
-    DimensionName,
-    ParentMemberName,
-    MemberDescription,
-    IsActive
-FROM Members
-WHERE DimensionName = 'Account'
-    AND IsActive = 1
-ORDER BY MemberName
-```
-
-#### Workflow Status
-```sql
-SELECT 
-    WorkflowName,
-    PeriodName,
-    EntityName,
+-- Check data loads
+SELECT TOP 100
+    SourceName,
+    LoadTime,
+    RecordCount,
     Status,
-    LastModifiedTime,
-    LastModifiedBy
-FROM WorkflowStatus
-WHERE PeriodName = '2024M01'
-ORDER BY EntityName
+    ErrorMessage
+FROM DataLoadAudit
+ORDER BY LoadTime DESC
 ```
 
 ## Export Options
 
 ### Available Formats
 
-| Format | Extension | Use Case |
-|--------|-----------|----------|
-| CSV | .csv | Excel analysis |
-| Excel | .xlsx | Formatted reports |
-| JSON | .json | API integration |
-| HTML | .html | Web reports |
-| Markdown | .md | Documentation |
+| Format | Description | Use Case |
+|--------|-------------|----------|
+| **CSV** | Comma-separated values | Excel, data analysis |
+| **Excel** | Native Excel format | Formatted reports |
+| **JSON** | JavaScript Object Notation | API integration |
+| **Clipboard** | Copy to clipboard | Quick paste elsewhere |
 
 ### Export Process
-
-1. Execute query
-2. Click "Export" button
+1. Execute your query
+2. Click the export button in results panel
 3. Choose format
-4. Select location
-5. File created
+4. Select save location (except clipboard)
 
-### Export Settings
-
-```json
-{
-  "onestream.sql.export.includeHeaders": true,
-  "onestream.sql.export.dateFormat": "yyyy-MM-dd",
-  "onestream.sql.export.nullValue": "NULL",
-  "onestream.sql.export.delimiter": ","
-}
-```
+### Export Features
+- Includes column headers
+- Handles special characters and escaping
+- Preserves data types where possible
+- Exports all rows (not just visible)
 
 ## Performance Tips
 
 ### Query Optimization
-
-1. **Always use NOLOCK**
-   ```sql
-   SELECT * FROM LargeTable WITH (NOLOCK)
-   ```
-
-2. **Limit result sets**
-   ```sql
-   SELECT TOP 1000 * FROM Table
-   ```
-
-3. **Use specific columns**
-   ```sql
-   -- Good
-   SELECT Col1, Col2 FROM Table
-   
-   -- Avoid
-   SELECT * FROM Table
-   ```
-
-4. **Add time filters**
-   ```sql
-   WHERE DateColumn > DATEADD(day, -30, GETDATE())
-   ```
-
-5. **Use indexes**
-   ```sql
-   WHERE IndexedColumn = 'Value'
-   ```
+- **Use TOP clause** to limit results during development
+- **Add WHERE clauses** to filter data at source
+- **Create indexes** in OneStream for frequently queried columns
+- **Avoid SELECT *** - specify needed columns only
 
 ### Timeout Settings
-
-Configure timeouts in settings:
 ```json
 {
-  "onestream.sql.queryTimeout": 120,  // seconds
-  "onestream.sql.connectionTimeout": 30
+  "onestream.sql.queryExecutionTimeout": 300,  // 5 minutes for complex queries
+  "onestream.sql.schemaLoadTimeout": 60        // 1 minute for schema
 }
 ```
 
+### Large Result Sets
+- Increase max rows setting for data exports
+- Use pagination with OFFSET/FETCH for very large datasets
+- Consider exporting to file rather than displaying in grid
+
 ## Limitations
 
-### OneStream SQL Constraints
+### Technical Limitations
+- **No PRINT statements**: Use SELECT to output messages
+- **No GO statements**: Execute queries individually
+- **IntelliSense**: Limited to table names (not columns)
+- **Max rows**: Configurable but limited by memory
+- **Timeout**: Maximum 600 seconds (10 minutes)
 
-#### Not Supported
-- ❌ `PRINT` statements
-- ❌ `GO` batch separator
-- ❌ `USE` database switching
-- ❌ DDL operations (CREATE, ALTER, DROP)
-- ❌ System stored procedures
-- ❌ Cross-database queries
-
-#### Supported
-- ✅ SELECT queries
-- ✅ WITH (NOLOCK) hints
-- ✅ Temporary tables (#temp)
-- ✅ Common Table Expressions (CTEs)
-- ✅ Window functions
-- ✅ JSON operations
-
-### Query Limits
-
-| Limit | Default | Maximum | Configurable |
-|-------|---------|---------|--------------|
-| Timeout | 120 sec | 600 sec | Yes |
-| Row limit | 10,000 | 100,000 | Yes |
-| Result sets | 10 | 50 | Yes |
-| Query size | 1 MB | 10 MB | No |
-
-### Security Restrictions
-
-- Read-only access by default
-- No system table modifications
-- Audit trail for all queries
-- Token-based authentication only
+### Functional Limitations
+- **One-way sync**: Cannot push schema changes to OneStream
+- **No query designer**: Text-based queries only
+- **No stored procedure creation**: Execute only
+- **No transaction control**: Auto-commit mode
 
 ## Troubleshooting
 
 ### Common Issues
 
 #### Query Timeout
-```
-Error: Query execution timeout
-Solution: Optimize query or increase timeout
-```
+**Problem**: Query exceeds timeout limit
+**Solution**: 
+- Increase timeout in settings
+- Optimize query with better WHERE clauses
+- Add appropriate indexes in OneStream
 
-#### Permission Denied
-```
-Error: SELECT permission denied
-Solution: Check user permissions in OneStream
-```
+#### Connection Failed
+**Problem**: Cannot connect to database
+**Solution**:
+- Verify bearer token is valid
+- Check network connectivity
+- Confirm OneStream server URL
+- Ensure application name is correct
 
-#### Invalid Object
-```
-Error: Invalid object name 'TableName'
-Solution: Verify table exists and spelling
-```
+#### No IntelliSense
+**Problem**: Table names not appearing
+**Solution**:
+- Wait for schema to load (see status bar)
+- Check connection has appropriate permissions
+- Try refreshing schema (reconnect)
 
-### Debug Mode
-
-Enable SQL debug logging:
-```json
-{
-  "onestream.sql.debug": true,
-  "onestream.sql.logQueries": true
-}
-```
-
-View logs: Output panel → "OneStream SQL"
+#### Empty Results
+**Problem**: Query returns no data when data expected
+**Solution**:
+- Check WHERE clause conditions
+- Verify database context (Framework vs Application)
+- Confirm data exists in target tables
+- Check user permissions for data access
 
 ---
 
-**Need help?** Check [Troubleshooting](Troubleshooting) or [FAQ](FAQ)
+**Related Documentation**
+- [Premium Features](Premium-Features) - Overview of premium capabilities
+- [Connection Management](Premium-Features#connection-management) - Setup connections
+- [Configuration Guide](Configuration-Guide) - SQL settings reference

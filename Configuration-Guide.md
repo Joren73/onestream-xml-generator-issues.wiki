@@ -52,93 +52,31 @@ Project-specific files:
 
 ### Core Settings
 
-```json
-{
-  // Extension Behavior
-  "onestream.enabled": true,
-  "onestream.autoActivate": true,
-  "onestream.showWelcome": true,
-  "onestream.checkForUpdates": true,
-  
-  // Logging
-  "onestream.logLevel": "info",
-  "onestream.debug": false,
-  "onestream.verboseLogging": false,
-  
-  // UI Settings
-  "onestream.showStatusBar": true,
-  "onestream.showActivityBar": true,
-  "onestream.confirmActions": true,
-  "onestream.theme": "auto"
-}
-```
+Based on actual implementation, all settings are workspace or user configurable.
 
-### Import/Export Settings
+### Available Settings
+
+Based on the actual implementation, these settings are available:
 
 ```json
 {
-  // Import Settings
-  "onestream.import.organizeByType": true,
-  "onestream.import.createMetadata": true,
-  "onestream.import.skipEncrypted": true,
-  "onestream.import.preserveTimestamps": false,
-  "onestream.import.backupBeforeImport": true,
-  
   // Export Settings
-  "onestream.export.defaultPath": "./GeneratedXML",
-  "onestream.export.autoZipThreshold": 2,
-  "onestream.export.includeMetadata": true,
-  "onestream.export.validateXml": true,
-  "onestream.export.formatXml": true,
+  "onestream.defaultExportPath": "./GeneratedXML",
+  "onestream.autoZipThreshold": 2,
   
   // XML Formatting
-  "onestream.xml.indent": 2,
-  "onestream.xml.newlineAfterElements": true,
-  "onestream.xml.preserveCData": true,
-  "onestream.xml.encoding": "UTF-8",
-  "onestream.xml.version": "9.0.1.17403"
-}
-```
-
-### File Organization Settings
-
-```json
-{
-  // Folder Structure
-  "onestream.folders.createReadme": true,
-  "onestream.folders.includeEmpty": false,
-  "onestream.folders.customFolders": ["CustomRules", "Testing"],
+  "onestream.xmlFormatting.indent": 2,
+  "onestream.xmlFormatting.newlineAfterElements": true,
+  "onestream.xmlHeader.version": "9.0.1.17403",
   
-  // File Filters
-  "onestream.files.excludePatterns": ["*.tmp", "*.bak", "~*"],
-  "onestream.files.includePatterns": ["*.vb", "*.cs", "*.sql"],
-  "onestream.files.maxFileSize": 10485760,
+  // File Organization
+  "onestream.includeEmptyFolders": false,
+  "onestream.fileFilters.excludePatterns": ["*.tmp", "*.bak"],
+  "onestream.customFolders": [],
   
-  // Naming Conventions
-  "onestream.naming.rulePrefix": "",
-  "onestream.naming.ruleSuffix": "",
-  "onestream.naming.caseStyle": "PascalCase"
-}
-```
-
-### Metadata Settings
-
-```json
-{
-  // Metadata Management
-  "onestream.metadata.autoCreate": true,
-  "onestream.metadata.updateOnSave": true,
-  "onestream.metadata.includeAuthor": true,
-  "onestream.metadata.defaultAuthor": "${env:USERNAME}",
-  "onestream.metadata.trackHistory": true,
-  "onestream.metadata.historyLimit": 50,
-  
-  // Metadata Fields
-  "onestream.metadata.customFields": {
-    "project": "MainProject",
-    "team": "Development",
-    "reviewStatus": "pending"
-  }
+  // Metadata Settings
+  "onestream.defaultAuthor": "",
+  "onestream.autoCreateMetadata": true
 }
 ```
 
@@ -146,23 +84,9 @@ Project-specific files:
 
 ```json
 {
-  // SQL Editor
-  "onestream.sql.defaultDatabase": "Application",
-  "onestream.sql.queryTimeout": 120,
-  "onestream.sql.maxResults": 10000,
-  "onestream.sql.schemaLoadTimeout": 60,
-  "onestream.sql.enableIntellisense": true,
-  "onestream.sql.autoComplete": true,
-  
-  // Query History
-  "onestream.sql.saveHistory": true,
-  "onestream.sql.historyLimit": 50,
-  "onestream.sql.historyLocation": ".onestream/query-history.json",
-  
-  // Export Options
-  "onestream.sql.defaultExportFormat": "csv",
-  "onestream.sql.csvDelimiter": ",",
-  "onestream.sql.includeHeaders": true
+  // SQL Query Execution
+  "onestream.sql.schemaLoadTimeout": 120,      // 30-600 seconds
+  "onestream.sql.queryExecutionTimeout": 120   // 30-600 seconds
 }
 ```
 
@@ -171,20 +95,10 @@ Project-specific files:
 ```json
 {
   // Error Log Viewer
-  "onestream.errorLog.recordLimit": 50,
-  "onestream.errorLog.defaultUsername": "",
-  "onestream.errorLog.defaultLevel": 1,
-  "onestream.errorLog.dateRangeHours": 24,
-  
-  // Auto-refresh
-  "onestream.errorLog.autoRefresh": false,
-  "onestream.errorLog.refreshInterval": 30,
-  
-  // Notifications
-  "onestream.errorLog.showNotifications": true,
-  "onestream.errorLog.notificationLevel": 2,
-  "onestream.errorLog.playSoundOnError": false,
-  "onestream.errorLog.soundFile": ""
+  "onestream.errorLog.recordLimit": 10,        // 1-100 records
+  "onestream.errorLog.username": "",           // Default username filter
+  "onestream.errorLog.autoRefresh": false,     // Enable auto-refresh
+  "onestream.errorLog.refreshInterval": 30     // Seconds (minimum 30)
 }
 ```
 
@@ -193,43 +107,8 @@ Project-specific files:
 ```json
 {
   // Sync Behavior
-  "onestream.sync.autoCheckOnOpen": true,
-  "onestream.sync.checkInterval": 300000,
-  "onestream.sync.showStatusIcons": true,
-  "onestream.sync.confirmOverwrite": true,
-  
-  // Pull Settings
-  "onestream.sync.pullOverwritesLocal": false,
-  "onestream.sync.createBackupBeforePull": true,
-  "onestream.sync.backupLocation": ".onestream/backups",
-  "onestream.sync.excludeEncrypted": true,
-  
-  // Performance
-  "onestream.sync.batchSize": 10,
-  "onestream.sync.parallelDownloads": 3,
-  "onestream.sync.retryAttempts": 3,
-  "onestream.sync.retryDelay": 1000,
-  "onestream.sync.timeout": 30000
-}
-```
-
-### Connection Settings (Premium)
-
-```json
-{
-  // Connection Management
-  "onestream.connection.saveCredentials": true,
-  "onestream.connection.encryptTokens": true,
-  "onestream.connection.tokenWarningDays": 7,
-  "onestream.connection.autoRefreshToken": false,
-  "onestream.connection.maxConnections": 5,
-  
-  // Network Settings
-  "onestream.connection.timeout": 30000,
-  "onestream.connection.retryOnFailure": true,
-  "onestream.connection.maxRetries": 3,
-  "onestream.connection.proxy": "",
-  "onestream.connection.strictSSL": true
+  "onestream.autoCheckSyncStatus": false,      // Check on project open
+  "onestream.syncCheckInterval": 300000        // Milliseconds between checks
 }
 ```
 
@@ -238,50 +117,54 @@ Project-specific files:
 ```json
 {
   // License Configuration
-  "onestream.license.key": "",
-  "onestream.license.serverUrl": "https://vscode-license.onpointepm.co",
-  "onestream.license.checkOnStartup": true,
-  "onestream.license.offlineMode": false,
-  "onestream.license.cacheDays": 7
+  "onestream.licenseKey": "",
+  "onestream.licenseServerUrl": "https://vscode-license.onpointepm.co"
 }
 ```
 
-## Environment Variables
+## Complete Settings List
 
-### Core Variables
+### All Available Settings
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `ONESTREAM_DEBUG` | Enable debug mode | false |
-| `ONESTREAM_LOG_LEVEL` | Log level (error/warn/info/debug) | info |
-| `ONESTREAM_HOME` | Extension home directory | ~/.onestream |
-| `ONESTREAM_TEMP` | Temporary files location | System temp |
-
-### Network Variables
-
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `ONESTREAM_PROXY` | HTTP proxy URL | None |
-| `ONESTREAM_STRICT_SSL` | Enforce SSL certificates | true |
-| `ONESTREAM_TIMEOUT` | Network timeout (ms) | 30000 |
-| `ONESTREAM_MAX_RETRIES` | Maximum retry attempts | 3 |
-
-### License Variables
-
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `ONESTREAM_LICENSE_KEY` | License key | None |
-| `ONESTREAM_LICENSE_SERVER` | License server URL | Default server |
-| `ONESTREAM_LICENSE_OFFLINE` | Offline mode | false |
-
-### Development Variables
-
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `ONESTREAM_DEV_MODE` | Development mode | false |
-| `ONESTREAM_SKIP_VALIDATION` | Skip XML validation | false |
-| `ONESTREAM_MOCK_DATA` | Use mock data | false |
-| `ONESTREAM_PERF_MONITORING` | Performance monitoring | false |
+```json
+{
+  // Export/Import
+  "onestream.defaultExportPath": "./GeneratedXML",
+  "onestream.autoZipThreshold": 2,
+  
+  // XML Formatting
+  "onestream.xmlFormatting.indent": 2,
+  "onestream.xmlFormatting.newlineAfterElements": true,
+  "onestream.xmlHeader.version": "9.0.1.17403",
+  
+  // File Organization
+  "onestream.includeEmptyFolders": false,
+  "onestream.fileFilters.excludePatterns": ["*.tmp", "*.bak"],
+  "onestream.customFolders": [],
+  
+  // Metadata
+  "onestream.defaultAuthor": "",
+  "onestream.autoCreateMetadata": true,
+  
+  // Synchronization (Premium)
+  "onestream.autoCheckSyncStatus": false,
+  "onestream.syncCheckInterval": 300000,
+  
+  // SQL Editor (Premium)
+  "onestream.sql.schemaLoadTimeout": 120,
+  "onestream.sql.queryExecutionTimeout": 120,
+  
+  // Error Logs (Premium)
+  "onestream.errorLog.recordLimit": 10,
+  "onestream.errorLog.username": "",
+  "onestream.errorLog.autoRefresh": false,
+  "onestream.errorLog.refreshInterval": 30,
+  
+  // License
+  "onestream.licenseKey": "",
+  "onestream.licenseServerUrl": "https://vscode-license.onpointepm.co"
+}
+```
 
 ## Configuration Files
 

@@ -1,6 +1,6 @@
 # Rule Synchronization (Premium Feature)
 
-Rule Synchronization enables bi-directional synchronization between your local development environment and the OneStream database, ensuring your code stays current with production changes.
+Rule Synchronization enables one-way synchronization from the OneStream database to your local development environment, keeping your local business rules up-to-date.
 
 ## Table of Contents
 - [Overview](#overview)
@@ -15,20 +15,15 @@ Rule Synchronization enables bi-directional synchronization between your local d
 
 ## Overview
 
-Rule Synchronization provides:
-- Download all unencrypted rules from OneStream
-- Check synchronization status between local and database
-- Selective rule synchronization
-- Conflict detection and resolution
-- Batch processing capabilities
-- Automatic metadata updates
+Rule Synchronization provides one-way pulling of business rules from OneStream to your local environment. It automatically skips encrypted rules and tracks synchronization status through metadata.
 
 ### Key Features
-- **One-way sync**: Pull from OneStream (push via XML export)
-- **Encryption respect**: Skips encrypted rules
-- **Version tracking**: Monitors modification timestamps
-- **Batch processing**: Handle multiple rules efficiently
-- **Progress tracking**: Visual feedback during operations
+- **One-way sync**: Pull only from OneStream (no push capability)
+- **Manual operation**: Sync triggered by user action only
+- **Encryption handling**: Automatically skips encrypted rules
+- **Progress tracking**: Real-time status updates during sync
+- **Conflict handling**: Local files overwritten with database version
+- **Metadata tracking**: Stores sync status and timestamps
 
 ## Pull Operations
 
@@ -39,27 +34,28 @@ Rule Synchronization provides:
 Downloads all accessible business rules from the OneStream database.
 
 #### Process Flow
-1. Connect to OneStream database
-2. Query BusinessRule table
-3. Filter out encrypted rules
-4. Download rule source code
-5. Organize by type into folders
-6. Create/update local files
-7. Update metadata with sync info
+1. Connect to OneStream database via REST API
+2. Query BusinessRule table for all rules
+3. Filter out encrypted rules (IsEncrypted check)
+4. Download rule source code and metadata
+5. Organize files by rule type into folders
+6. Update local metadata with sync information
+7. Display summary with counts
 
 #### What Gets Downloaded
-- Extensibility Rules (Extenders)
-- Finance Rules
-- Data Sources (Connectors & Parsers)
-- Dashboard Components
-- Transformation Rules
-- Smart Integration Functions
-- Conditional Rules
-- Cube View Extenders
+- Business rule source code
+- Rule metadata:
+  - Rule type (Extender, Finance, Connector, etc.)
+  - Access group
+  - Maintenance group
+  - Last modified timestamp
+  - IsGlobal flag
+  - Language type
 
 #### What Gets Skipped
-- Encrypted rules (IP protection)
-- System rules (if restricted)
+- Encrypted rules (IP protected)
+- Assembly files (handled via import/export only)
+- Non-business rule files
 - Rules without read permissions
 
 ### Pull Selected Rules
@@ -69,40 +65,29 @@ Downloads all accessible business rules from the OneStream database.
 Download specific rules selected in the OneStream Explorer.
 
 #### Selection Methods
-1. **Multi-select**: Ctrl/Cmd+Click multiple files
-2. **Range select**: Shift+Click for range
-3. **Folder select**: Select entire folder
-4. **Search and select**: Filter then select
+- **Multi-select**: Ctrl/Cmd+Click multiple files
+- **Range select**: Shift+Click for range
+- **Folder select**: Select entire folder
+- **Individual**: Single file selection
 
-#### Example Workflow
-```
-1. Open OneStream Explorer
-2. Navigate to /Extender folder
-3. Select multiple rules (Ctrl+Click)
-4. Right-click → "Pull Selected Rules"
-5. Monitor progress bar
-6. Review sync results
-```
+#### Process
+1. Select rules in OneStream Explorer
+2. Right-click → "Pull Selected Rules"
+3. Progress notification shows status
+4. Summary displays success/failure counts
 
 ### Pull Single Rule
 
 **Command**: `OneStream: Pull Rule from Database`
 
-Quick download of a single rule using search.
+Quick download of a single rule using search interface.
 
 #### Features
 - Quick pick dialog with search
+- Shows all available rules
 - Type-ahead filtering
-- Shows rule type and modified date
+- Displays rule type and modified date
 - Immediate download on selection
-
-#### Search Dialog
-```
-> Search for rule to pull...
-  📄 FinanceCalc (Finance) - Modified: 2024-01-15
-  📄 DataConnector (Connector) - Modified: 2024-01-14
-  📄 DashboardMain (DashboardExtender) - Modified: 2024-01-13
-```
 
 ## Sync Status Checking
 
@@ -114,30 +99,29 @@ Compares local files with database versions to identify differences.
 
 ### Status Types
 
-| Status | Icon | Description | Action Required |
-|--------|------|-------------|-----------------|
-| In Sync | ✅ | Local matches database | None |
-| Out of Sync | ⚠️ | Database has newer version | Pull from database |
-| Local Only | ➡️ | Exists locally, not in database | Generate XML to upload |
-| Remote Only | ⬅️ | Exists in database, not locally | Pull from database |
-| Modified Locally | 📝 | Local changes not in database | Generate XML to upload |
-| Conflict | ⚡ | Both modified differently | Manual resolution |
+| Status | Description | Action Required |
+|--------|-------------|-----------------|
+| **In Sync** | Local matches database | None |
+| **Out of Sync** | Database has newer version | Pull from database |
+| **Local Only** | Exists locally, not in database | Generate XML for upload |
+| **Remote Only** | Exists in database, not locally | Pull from database |
+
+### How Status is Determined
+- Compares local file hash with database content hash
+- Checks last modified timestamps
+- Validates against stored metadata
+- Identifies missing or extra files
 
 ### Status Indicators
 
-#### OneStream Explorer Icons
-```
-📄 RuleName.vb ✅  // In sync
-📄 RuleName.vb ⚠️  // Out of sync
-📄 RuleName.vb ➡️  // Local only
-📄 RuleName.vb 📝  // Modified locally
-```
+#### Visual Indicators
+- Icons displayed in tree view when sync is checked
+- Status shown in hover tooltips
+- Color coding for different states
 
-#### Status Bar Indicator
-```
-OneStream: 40 ✅ | 5 ⚠️ | 3 ➡️
-```
-Shows count of rules in each status.
+#### Status Bar
+- Shows sync summary when available
+- Quick status overview
 
 ## Sync Reports
 
@@ -145,123 +129,83 @@ Shows count of rules in each status.
 
 **Command**: `OneStream: Generate Sync Report`
 
-Creates a detailed markdown report of synchronization status.
+Creates a detailed Markdown report of synchronization status.
 
 #### Report Contents
-
 ```markdown
 # Synchronization Status Report
-Generated: 2024-01-15 14:30:00
-Connection: Production
-Application: MainApp
+Generated: [Date/Time]
+Connection: [Connection Name]
+Application: [App Name]
 
 ## Summary
-- Total Rules: 50
-- In Sync: 40 (80%)
-- Out of Sync: 5 (10%)
-- Local Only: 3 (6%)
-- Remote Only: 2 (4%)
+- Total Rules: [Count]
+- In Sync: [Count] ([Percentage]%)
+- Out of Sync: [Count] ([Percentage]%)
+- Local Only: [Count] ([Percentage]%)
+- Remote Only: [Count] ([Percentage]%)
 
 ## Out of Sync Rules
-| Rule Name | Type | Local Modified | Database Modified | Action |
-|-----------|------|----------------|-------------------|--------|
-| FinanceCalc | Finance | 2024-01-10 | 2024-01-15 | Pull |
-| DataValidation | Extender | 2024-01-12 | 2024-01-14 | Pull |
+[Table of rules needing sync]
 
 ## Local Only Rules
-| Rule Name | Type | Created | Action |
-|-----------|------|---------|--------|
-| NewFeature | Extender | 2024-01-13 | Push |
-| TestRule | Finance | 2024-01-14 | Review |
+[Table of local-only rules]
 
 ## Remote Only Rules
-| Rule Name | Type | Database Modified | Action |
-|-----------|------|-------------------|--------|
-| LegacyCalc | Finance | 2024-01-01 | Pull or Ignore |
-
-## Recommendations
-1. Pull 5 out-of-sync rules from database
-2. Review 3 local-only rules for upload
-3. Decide on 2 remote-only rules
+[Table of remote-only rules]
 ```
 
-### Export Options
-- Markdown (.md)
-- CSV (.csv)
-- JSON (.json)
-- HTML (.html)
+#### Export Options
+- Markdown format (.md)
+- Viewable in VS Code
+- Can be shared with team
 
 ## Conflict Resolution
 
+### How Conflicts are Handled
+- **Simple overwrite**: Local files are replaced with database version
+- **No merge**: No automatic merging of changes
+- **Backup recommended**: Use Git before pulling
+
 ### Detecting Conflicts
-
 Conflicts occur when:
-1. Local file modified after last pull
-2. Database version also modified
-3. Changes are different
+1. Local file has been modified
+2. Database version is different
+3. Pull operation is initiated
 
-### Resolution Strategies
-
-#### 1. Database Wins (Recommended)
-```
-1. Pull from database (overwrites local)
-2. Reapply local changes if needed
-3. Generate XML and upload
-```
-
-#### 2. Local Wins
-```
-1. Keep local version
-2. Generate XML
-3. Upload to OneStream (overwrites database)
-```
-
-#### 3. Manual Merge
-```
-1. Pull database version to temp file
-2. Compare using diff tool
-3. Manually merge changes
-4. Upload merged version
-```
+### Resolution Strategy
+1. **Before pulling**: Commit local changes to Git
+2. **Pull from database**: Overwrites local files
+3. **After pulling**: Use Git diff to review changes
+4. **Manual merge**: If needed, merge changes manually
 
 ### Conflict Prevention
-- Pull before making changes
+- Pull before making local changes
 - Regular sync checks
 - Clear communication in teams
-- Use comments for tracking
+- Use Git branches for isolation
 
 ## Batch Operations
 
 ### Batch Pull
+- **Multiple rules**: Pull many rules in single operation
+- **All rules**: Pull entire application ruleset
+- **Progress tracking**: Shows current rule being processed
+- **Status notification**: Updates with progress percentage
 
-Pull multiple rules efficiently:
+### Performance
+- Rules processed sequentially
+- Network speed dependent
+- Large rulesets may take time
+- Progress shown throughout
 
-```javascript
-// Settings for batch operations
-{
-  "onestream.sync.batchSize": 10,
-  "onestream.sync.parallelDownloads": 3,
-  "onestream.sync.retryAttempts": 3
-}
-```
-
-### Progress Tracking
-
-During batch operations:
-```
-Pulling Rules: [████████░░] 80% (40/50)
-Current: FinanceCalc.vb
-Elapsed: 00:01:23
-Remaining: ~00:00:20
-```
-
-### Batch Filters
-
-Pull rules matching criteria:
-- By type: "Pull all Finance rules"
-- By date: "Pull rules modified after date"
-- By pattern: "Pull rules matching 'Calc*'"
-- By user: "Pull rules modified by user"
+### Batch Summary
+After batch operations:
+- Total rules processed
+- Success count
+- Failure count
+- Encrypted rules skipped
+- Time elapsed
 
 ## Configuration
 
@@ -269,17 +213,8 @@ Pull rules matching criteria:
 
 ```json
 {
-  // Sync Settings
-  "onestream.sync.autoCheckOnOpen": true,
-  "onestream.sync.checkInterval": 300000,
-  "onestream.sync.showStatusIcons": true,
-  "onestream.sync.pullOverwritesLocal": false,
-  "onestream.sync.createBackupBeforePull": true,
-  "onestream.sync.excludeEncrypted": true,
-  "onestream.sync.batchSize": 10,
-  "onestream.sync.parallelDownloads": 3,
-  "onestream.sync.retryAttempts": 3,
-  "onestream.sync.timeout": 30000
+  "onestream.autoCheckSyncStatus": false,     // Auto-check on project open
+  "onestream.syncCheckInterval": 300000       // Interval in milliseconds
 }
 ```
 
@@ -287,16 +222,8 @@ Pull rules matching criteria:
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| autoCheckOnOpen | true | Check sync status when opening project |
-| checkInterval | 300000 | Ms between automatic sync checks |
-| showStatusIcons | true | Display sync status icons in explorer |
-| pullOverwritesLocal | false | Pull overwrites without confirmation |
-| createBackupBeforePull | true | Backup files before pulling |
-| excludeEncrypted | true | Skip encrypted rules |
-| batchSize | 10 | Rules per batch |
-| parallelDownloads | 3 | Concurrent downloads |
-| retryAttempts | 3 | Retry failed downloads |
-| timeout | 30000 | Download timeout (ms) |
+| autoCheckSyncStatus | false | Check sync status when opening project |
+| syncCheckInterval | 300000 | Milliseconds between automatic sync checks |
 
 ## Best Practices
 
@@ -306,8 +233,8 @@ Pull rules matching criteria:
 ```
 1. Open project
 2. Run "Check Sync Status"
-3. Pull any out-of-sync rules
-4. Review sync report
+3. Review out-of-sync rules
+4. Pull all updates
 5. Begin development
 ```
 
@@ -315,163 +242,147 @@ Pull rules matching criteria:
 ```
 1. Check specific rule status
 2. Pull if out of sync
-3. Create local backup
+3. Create Git commit
 4. Make changes
 5. Test locally
 ```
 
 #### 3. End of Day Process
 ```
-1. Generate sync report
-2. Document local changes
-3. Generate XML for upload
-4. Commit to Git
-5. Note items for tomorrow
+1. Commit all local changes
+2. Generate sync report
+3. Document any local-only rules
+4. Plan next day's sync
 ```
 
 ### Team Collaboration
 
-#### Shared Development
-1. **Assign rule ownership**: Prevent conflicts
-2. **Regular sync meetings**: Review changes
-3. **Use branch strategy**: Feature branches
-4. **Document changes**: Clear comments
+#### Coordination Strategies
+- **Assign rule ownership**: Prevent conflicts
+- **Regular sync meetings**: Review changes
+- **Use Git branches**: Isolate work
+- **Document changes**: Clear commit messages
 
 #### Communication Protocol
 ```
 Before modifying a rule:
 1. Check sync status
-2. Notify team via Slack/Teams
+2. Notify team (if applicable)
 3. Pull latest version
 4. Make changes
-5. Upload and notify completion
+5. Generate XML for testing
 ```
 
 ### Performance Optimization
 
 #### Large Projects (100+ rules)
-1. Use filters for selective sync
-2. Sync by folder/type
-3. Schedule sync during off-hours
-4. Increase batch size
-5. Use parallel downloads
+- Pull by rule type or folder
+- Schedule syncs during off-hours
+- Use selective pulling
+- Monitor network speed
 
-#### Slow Networks
-1. Reduce batch size
-2. Increase timeout values
-3. Sync critical rules first
-4. Use local caching
-5. Consider VPN optimization
+#### Network Considerations
+- Ensure stable connection
+- Use wired connection if possible
+- Avoid VPN if slow
+- Consider proximity to server
 
 ## Troubleshooting
 
 ### Common Issues
 
 #### Pull Fails with "Access Denied"
+**Problem**: Cannot pull rules from database
+
 **Solutions**:
-1. Verify OneStream permissions
-2. Check bearer token validity
-3. Confirm application access
-4. Review rule-level security
+- Verify bearer token is valid
+- Check OneStream permissions
+- Confirm application access
+- Ensure rule read permissions
 
 #### Sync Status Shows Everything Out of Sync
+**Problem**: All rules marked as out of sync incorrectly
+
 **Solutions**:
-1. Check timezone settings
-2. Verify connection to correct environment
-3. Clear metadata cache
-4. Re-pull all rules
+- Check connection to correct environment
+- Verify application name matches
+- Clear metadata cache and retry
+- Re-pull all rules to reset
 
 #### Pulled Rules Are Empty
+**Problem**: Rules download but have no content
+
 **Solutions**:
-1. Check if rules are encrypted
-2. Verify database connection
-3. Check for null source code
-4. Review error logs
+- Check if rules are encrypted
+- Verify database connection
+- Look for null source code in database
+- Review error logs for details
 
 #### Sync Takes Too Long
+**Problem**: Pull operations are very slow
+
 **Solutions**:
-1. Reduce batch size
-2. Filter specific rules
-3. Check network performance
-4. Increase timeout settings
+- Check network connectivity
+- Pull smaller batches
+- Verify server performance
+- Consider time of day (server load)
 
 ### Error Messages
 
 | Error | Cause | Solution |
 |-------|-------|----------|
-| "Connection timeout" | Network issues | Check connection, increase timeout |
-| "Rule not found" | Rule deleted/renamed | Remove local file or rename |
-| "Encryption error" | Rule is encrypted | Skip encrypted rules |
-| "Permission denied" | No read access | Request permissions |
-| "Version mismatch" | OneStream version issue | Update extension |
+| "Connection timeout" | Network issues or slow server | Check connection, increase timeout |
+| "Rule not found" | Rule deleted or renamed | Remove local file or update name |
+| "Encryption error" | Rule is encrypted | Skip encrypted rules (automatic) |
+| "Permission denied" | No read access | Request permissions in OneStream |
+| "Invalid token" | Bearer token expired | Obtain new token |
 
 ### Debug Mode
 
 Enable detailed logging:
-```json
-{
-  "onestream.sync.debug": true,
-  "onestream.sync.logLevel": "verbose"
-}
-```
-
-View sync logs:
-1. Open Output panel
-2. Select "OneStream Sync" channel
-3. Review detailed operation logs
+- Open VS Code Developer Tools (Help → Toggle Developer Tools)
+- Check Console tab for sync operations
+- Review Network tab for API calls
+- Check Output panel → "OneStream Code Utility"
 
 ## Advanced Features
 
-### Custom Sync Filters
-
-Create custom filters in settings:
-```json
-{
-  "onestream.sync.customFilters": [
-    {
-      "name": "My Rules",
-      "type": ["Extender", "Finance"],
-      "pattern": "Calc*",
-      "modifiedAfter": "2024-01-01"
-    }
-  ]
-}
-```
-
-### Sync Hooks
-
-Execute commands before/after sync:
-```json
-{
-  "onestream.sync.hooks": {
-    "beforePull": "git stash",
-    "afterPull": "git stash pop",
-    "onConflict": "code --diff {local} {remote}"
-  }
-}
-```
-
 ### Metadata Tracking
 
-Sync metadata stored in `.onestream-metadata/sync.json`:
-```json
-{
-  "lastSync": "2024-01-15T14:30:00Z",
-  "rules": {
-    "RuleName": {
-      "lastPulled": "2024-01-15T14:30:00Z",
-      "databaseVersion": "2024-01-15T10:00:00Z",
-      "localVersion": "2024-01-15T14:30:00Z",
-      "syncStatus": "inSync",
-      "checksum": "abc123..."
-    }
-  }
-}
-```
+Sync metadata stored in `.onestream-metadata/`:
+- Pull timestamp
+- Database version hash
+- Local version hash
+- Sync status
+- Last check time
+
+### Filtering
+While not configurable through UI, the sync process:
+- Filters by IsEncrypted flag
+- Respects OneStream permissions
+- Processes by rule type
+
+### Performance Metrics
+During sync operations:
+- Rules processed count
+- Time elapsed
+- Current rule name
+- Success/failure tracking
+
+## Limitations
+
+- **One-way only**: Cannot push changes to OneStream
+- **No merge capability**: Simple overwrite only
+- **Encrypted rules**: Cannot access or sync
+- **Manual trigger**: No automatic sync
+- **No real-time sync**: Pull on demand only
+- **Assembly files**: Not handled by sync
+- **Network dependent**: Requires stable connection
+- **Token expiry**: Manual token renewal required
 
 ---
 
 **Related Documentation**
 - [Premium Features](Premium-Features) - Overview of premium capabilities
-- [Connection Management](Premium-Features#connection-management) - Setup connections
 - [Git Integration](Git-Integration) - Version control workflow
+- [Configuration Guide](Configuration-Guide) - Sync settings
