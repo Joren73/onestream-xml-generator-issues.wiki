@@ -264,6 +264,20 @@ Add custom folders for your organization:
 
 ## Connection Configuration (Premium)
 
+### Prerequisites
+
+Before configuring connections in VS Code, you must complete the OneStream setup:
+
+1. **OneStream Package Import** - Required for REST API access
+2. **REST API Configuration** - Must be enabled in OneStream
+3. **Bearer Token** - Obtained from OneStream
+
+📘 **See [OneStream Setup Guide](OneStream-Setup)** for detailed instructions on:
+- Importing the OneStream package
+- Enabling REST API access
+- Obtaining bearer tokens
+- Configuring permissions
+
 ### Add OneStream Connection
 
 1. **Open Connection Panel**
@@ -282,12 +296,9 @@ Add custom folders for your organization:
    | Environment | Environment type | "prod" |
 
 3. **Obtain Bearer Token**
-   - Open OneStream in browser
-   - Press F12 (Developer Tools)
-   - Go to Network tab
-   - Perform any action in OneStream
-   - Find request with "Authorization" header
-   - Copy bearer token value
+   - Follow the detailed steps in [OneStream Setup → Obtaining a Bearer Token](OneStream-Setup#obtaining-a-bearer-token)
+   - Quick method: Browser Developer Tools → Network tab → Authorization header
+   - Copy the token value (without "Bearer " prefix)
 
 4. **Test Connection**
    - Click "Test" button

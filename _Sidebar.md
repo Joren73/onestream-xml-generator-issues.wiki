@@ -3,6 +3,7 @@
 ## 🚀 Getting Started
 * [Home](Home)
 * [Installation & Setup](Installation-Setup)
+* [OneStream Setup](OneStream-Setup)
 * [Quick Start Guide](Installation-Setup#quick-start)
 
 ## 📦 Core Features (Free)
