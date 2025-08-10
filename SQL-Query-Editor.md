@@ -17,6 +17,8 @@ The SQL Query Editor enables direct database access to OneStream for executing q
 
 The SQL Query Editor provides a powerful interface for querying OneStream databases directly from your development environment. It features SQL syntax highlighting, IntelliSense for table names, query history, and multiple export formats.
 
+**⚠️ IMPORTANT**: The SQL Query Editor requires the [OCE Assembly](OCE-Assembly-Setup) to be imported into your OneStream application. Without it, SQL features will not work.
+
 ### Key Features
 - Direct connection to OneStream Framework and Application databases
 - SQL IntelliSense auto-completion for table names

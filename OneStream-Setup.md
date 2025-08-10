@@ -18,6 +18,8 @@ Before you begin, ensure you have:
 - Access to OneStream's Application Import functionality
 - Network access between VS Code and OneStream server
 
+**For SQL Features (Premium)**: You'll also need to import the [OCE Assembly](OCE-Assembly-Setup) into OneStream.
+
 ## Importing the OneStream Package
 
 The OneStream package provides essential components for enabling REST API access and supporting the extension's functionality.
@@ -329,13 +331,19 @@ After completing the OneStream setup:
    - Test connection to verify setup
    - See [Installation & Setup](Installation-Setup) for details
 
-2. **Start Development**
+2. **For Premium Features**
+   - Import the [OCE Assembly](OCE-Assembly-Setup) for SQL capabilities
+   - Activate your license or start free trial
+   - Configure additional security if needed
+   - See [Premium Features](Premium-Features) for capabilities
+
+3. **Start Development**
    - Import existing OneStream files
    - Set up folder structure
    - Begin working with business rules
    - See [Quick Start Guide](Installation-Setup#quick-start)
 
-3. **Explore Features**
+4. **Explore Features**
    - Try free features first
    - Consider premium trial for advanced capabilities
    - See [Free Features](Free-Features) and [Premium Features](Premium-Features)

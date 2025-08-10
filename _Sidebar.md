@@ -4,6 +4,7 @@
 * [Home](Home)
 * [Installation & Setup](Installation-Setup)
 * [OneStream Setup](OneStream-Setup)
+* [OCE Assembly Setup](OCE-Assembly-Setup)
 * [OneStream Components](OneStream-Components)
 * [Quick Start Guide](Installation-Setup#quick-start)
 
