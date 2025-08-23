@@ -31,7 +31,6 @@ New to OneStream Code Utility? Start here:
 - [Error Log Viewer](Error-Log-Viewer)
 - [Rule Synchronization](Rule-Synchronization)
 - [Connection Management](Premium-Features#connection-management)
-- [AI Assistant Integration](AI-Assistant-Setup)
 
 ### Developer Resources
 - [Commands Reference](Commands-Reference)
@@ -120,7 +119,6 @@ Keep local files in sync with OneStream database:
 | Error Log Viewer | ❌ | ✅ |
 | Rule Synchronization | ❌ | ✅ |
 | Connection Management | ❌ | ✅ |
-| AI Assistant Setup | ❌ | ✅ |
 
 ## 🛠️ Supported Platforms
 

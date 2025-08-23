@@ -54,7 +54,6 @@ Yes, current free features will always remain free. New features may be added as
 - Error Log Viewer
 - Rule Synchronization
 - Connection Management
-- AI Assistant Integration
 - Priority support
 
 ### How does the free trial work?

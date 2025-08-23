@@ -220,24 +220,9 @@ Based on actual implementation in the codebase. All answers are factual, not ass
       - 🟡 Test (yellow)  
       - 🔴 Prod (red)
 
-## AI Assistant Integration (Premium Feature)
-
-17. **What AI configuration is created?**
-    - **Files generated:**
-      - `CLAUDE.md` - instructions for AI assistants
-      - `.cursorrules` - Cursor-specific rules
-    
-    - **AI tools supported:**
-      - Claude (Anthropic)
-      - Cursor IDE
-      - GitHub Copilot
-    
-    - **Customization:** Files are templates, user-editable
-    - **How it helps:** Provides context about OneStream patterns, SQL constraints
-
 ## Configuration Settings
 
-18. **Available settings:**
+17. **Available settings:**
     ```json
     {
       "onestream.defaultExportPath": "./GeneratedXML",
@@ -264,7 +249,7 @@ Based on actual implementation in the codebase. All answers are factual, not ass
     ```
     - **Scopes:** All are configurable at user or workspace level
 
-19. **Performance Settings**
+18. **Performance Settings**
     - **What can be tuned:**
       - SQL timeout (30-600 seconds)
       - Schema load timeout (30-600 seconds)

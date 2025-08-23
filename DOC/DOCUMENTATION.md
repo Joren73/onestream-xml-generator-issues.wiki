@@ -468,28 +468,6 @@ Generated: 2024-01-01 12:00:00
 - Direct OneStream connection
 - HTTPS only
 
-### 5. AI Assistant Integration
-
-#### Setup AI Assistant
-**Command**: `OneStream: Setup AI Assistant Documentation`
-
-**Creates**:
-1. **CLAUDE.md**: Instructions for Claude/Cursor
-2. **.cursorrules**: Cursor-specific configuration
-
-**CLAUDE.md Content**:
-- Project structure explanation
-- OneStream-specific patterns
-- SQL constraints
-- Error handling guidance
-- Testing workflows
-
-**Integration Support**:
-- Claude (Anthropic)
-- Cursor IDE
-- GitHub Copilot
-- Custom AI tools
-
 ---
 
 ## Commands Reference
@@ -520,7 +498,6 @@ Generated: 2024-01-01 12:00:00
 | Pull Selected Rules | Download selected | - |
 | Pull Rule | Download single rule | - |
 | Check Sync Status | Compare with database | - |
-| Setup AI Assistant | Configure AI helpers | - |
 
 ### License Commands
 

@@ -63,19 +63,13 @@ The OCE assembly ZIP file is provided when you purchase or activate a license fo
 
 The assembly will be imported as an encrypted Dashboard DataSet business rule. You will not be able to view or edit the source code as it is encrypted for intellectual property protection.
 
-### Step 3: Verify Installation
-
-1. **Navigate to**: Application → Business Rules → Dashboard DataSet
-2. **Look for**: `SQL_Data` rule
-3. **Status Check**: Should show as "Compiled" (you won't be able to view the code as it's encrypted)
-
-### Step 4: Configure Security (if needed)
+### Step 3: Configure Security (if needed)
 
 Depending on your OneStream configuration, you may need to:
 1. **Grant users access** to execute Dashboard DataSets
 2. **Ensure users have** appropriate database query permissions
 
-### Step 5: Test the Installation
+### Step 4: Test the Installation
 
 Test from VS Code:
 1. Configure a connection with a valid bearer token

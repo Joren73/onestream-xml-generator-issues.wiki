@@ -104,22 +104,14 @@ This document lists all areas where accurate information is needed to complete t
     - [ ] How to switch between them?
     - [ ] Environment indicators?
 
-## AI Assistant Integration (Premium Feature)
-
-17. **What AI configuration is actually created?**
-    - [ ] Which files are generated?
-    - [ ] What AI tools are supported?
-    - [ ] Customization options?
-    - [ ] How does it help with OneStream development?
-
 ## Configuration Settings
 
-18. **What settings are actually available?**
+17. **What settings are actually available?**
     - [ ] List of all configurable settings
     - [ ] Default values
     - [ ] Setting scopes (user/workspace/project)
 
-19. **Performance Settings**
+18. **Performance Settings**
     - [ ] What can be tuned?
     - [ ] Recommended settings for large projects?
 
