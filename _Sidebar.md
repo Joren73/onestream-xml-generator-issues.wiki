@@ -8,6 +8,13 @@
 * [OneStream Components](OneStream-Components)
 * [Quick Start Guide](Installation-Setup#quick-start)
 
+## 🎥 Video Tutorials
+* [Importing Rules](https://youtu.be/8J8go9-yvyQ)
+* [Working with GitHub](https://youtu.be/KnSxaBOhiOs)
+* [Export Rules to OneStream](https://youtu.be/AqOg7R8qEnc)
+* [Configure Rest](https://youtu.be/vZadgY1hBGM)
+* [SQL Editor](https://youtu.be/s0lmJ0CTMSQ)
+
 ## 📦 Core Features (Free)
 * [Free Features Overview](Free-Features)
 * [Import OneStream Files](Free-Features#import-onestream-files)
@@ -34,12 +41,6 @@
 * [File Structure](Free-Features#file-organization--management)
 * [Metadata Schema](Free-Features#metadata-management)
 
-## 🎥 Video Tutorials
-* [Importing Rules](https://youtu.be/8J8go9-yvyQ)
-* [Working with GitHub](https://youtu.be/KnSxaBOhiOs)
-* [Export Rules to OneStream](https://youtu.be/AqOg7R8qEnc)
-* [Configure Rest](https://youtu.be/vZadgY1hBGM)
-* [SQL Editor](https://youtu.be/s0lmJ0CTMSQ)
 
 ## ❓ Help & Support
 * [Troubleshooting](Troubleshooting)

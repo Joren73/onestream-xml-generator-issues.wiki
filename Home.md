@@ -9,6 +9,15 @@ New to OneStream Code Utility? Start here:
 - [**Free Features Overview**](Free-Features) - Explore core capabilities at no cost
 - [**Premium Features**](Premium-Features) - Advanced tools for power users
 
+## 🎥 Video Tutorials
+
+Learn through visual demonstrations:
+- [OneStream Code Extension Importing Rules](https://youtu.be/8J8go9-yvyQ)
+- [OneStream Code Extension Working with GitHub](https://youtu.be/KnSxaBOhiOs)
+- [OneStream Code Utility - Export Rules to OneStream Format](https://youtu.be/AqOg7R8qEnc)
+- [OneStream Code Extension - Configure Rest](https://youtu.be/vZadgY1hBGM)
+- [OneStream Code Extension - SQL Editor](https://youtu.be/s0lmJ0CTMSQ)
+
 ## 📚 Documentation Structure
 
 ### Getting Started
@@ -152,14 +161,6 @@ OneStream Code Utility uses a dual-license model:
 
 [Start Free Trial →](Commands-Reference#license-commands)
 
-## 🎥 Video Tutorials
-
-Learn through visual demonstrations:
-- [OneStream Code Extension Importing Rules](https://youtu.be/8J8go9-yvyQ)
-- [OneStream Code Extension Working with GitHub](https://youtu.be/KnSxaBOhiOs)
-- [OneStream Code Utility - Export Rules to OneStream Format](https://youtu.be/AqOg7R8qEnc)
-- [OneStream Code Extension - Configure Rest](https://youtu.be/vZadgY1hBGM)
-- [OneStream Code Extension - SQL Editor](https://youtu.be/s0lmJ0CTMSQ)
 
 ## 💬 Getting Help
 
