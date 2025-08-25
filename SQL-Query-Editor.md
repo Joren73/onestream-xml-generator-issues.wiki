@@ -2,6 +2,8 @@
 
 The SQL Query Editor enables direct database access to OneStream for executing queries and analyzing data without leaving VS Code/Cursor.
 
+📹 **Video Tutorial**: [OneStream Code Extension - SQL Editor](https://youtu.be/pCeoIKihYvA)
+
 ## Table of Contents
 - [Overview](#overview)
 - [Opening the Editor](#opening-the-editor)

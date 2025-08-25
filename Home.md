@@ -16,7 +16,10 @@ Learn through visual demonstrations:
 - [OneStream Code Extension Working with GitHub](https://youtu.be/KnSxaBOhiOs)
 - [OneStream Code Utility - Export Rules to OneStream Format](https://youtu.be/AqOg7R8qEnc)
 - [OneStream Code Extension - Configure Rest](https://youtu.be/vZadgY1hBGM)
-- [OneStream Code Extension - SQL Editor](https://youtu.be/s0lmJ0CTMSQ)
+- [OneStream Code Extension - SQL Editor](https://youtu.be/pCeoIKihYvA)
+- [OneStream Code Extension - Log Viewer](https://youtu.be/l6od7qNkulU)
+- [OneStream Code Extension - Pull All Rules from OneStream](https://youtu.be/f88r5ycYNHE)
+- [OneStream Code Extension - Sync Rules](https://youtu.be/yUC4N3GIQ9A)
 
 ## 📚 Documentation Structure
 

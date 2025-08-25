@@ -2,6 +2,8 @@
 
 The Error Log Viewer provides historical error monitoring and analysis by querying the OneStream ErrorLog table directly within VS Code/Cursor.
 
+📹 **Video Tutorial**: [OneStream Code Extension - Log Viewer](https://youtu.be/l6od7qNkulU)
+
 ## Table of Contents
 - [Overview](#overview)
 - [Opening the Error Log Viewer](#opening-the-error-log-viewer)

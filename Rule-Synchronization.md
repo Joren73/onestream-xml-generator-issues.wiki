@@ -2,6 +2,10 @@
 
 Rule Synchronization enables one-way synchronization from the OneStream database to your local development environment, keeping your local business rules up-to-date.
 
+📹 **Video Tutorials**:
+- [OneStream Code Extension - Sync Rules](https://youtu.be/yUC4N3GIQ9A)
+- [OneStream Code Extension - Pull All Rules from OneStream](https://youtu.be/f88r5ycYNHE)
+
 ## Table of Contents
 - [Overview](#overview)
 - [Pull Operations](#pull-operations)
@@ -32,6 +36,8 @@ Rule Synchronization provides one-way pulling of business rules from OneStream t
 **Command**: `OneStream: Pull All Unencrypted Rules`
 
 Downloads all accessible business rules from the OneStream database.
+
+📹 **Video**: [See demonstration of pulling all rules](https://youtu.be/f88r5ycYNHE)
 
 #### Process Flow
 1. Connect to OneStream database via REST API
