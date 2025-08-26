@@ -84,6 +84,42 @@ git lfs track "*.dll"
 git lfs track "*.exe"
 ```
 
+### 4. Generate Personal Access Token (PAT)
+
+For secure authentication with remote repositories, you'll need a Personal Access Token instead of a password.
+
+**Video Tutorial**: [Generate a PAT](https://youtu.be/G5n4tLJki38)
+
+#### GitHub PAT Setup
+1. Go to GitHub Settings → Developer settings → Personal access tokens
+2. Click "Generate new token (classic)"
+3. Select scopes: `repo`, `workflow` (if using Actions)
+4. Copy token immediately (won't be shown again)
+5. Use token as password when prompted:
+```bash
+git push origin main
+Username: your-github-username
+Password: [paste-your-PAT-here]
+```
+
+#### Azure DevOps PAT Setup
+1. Go to User Settings → Personal Access Tokens
+2. Click "New Token"
+3. Select scope: Code (Read & Write)
+4. Copy and save token securely
+
+#### Store PAT Securely
+```bash
+# Use credential helper to cache token
+git config --global credential.helper cache
+
+# Or store permanently (less secure)
+git config --global credential.helper store
+
+# For macOS, use keychain
+git config --global credential.helper osxkeychain
+```
+
 ## Repository Structure
 
 ### Recommended Structure
