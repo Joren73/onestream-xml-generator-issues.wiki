@@ -45,6 +45,7 @@ Learn through visual demonstrations:
 - [Connection Management](Premium-Features#connection-management)
 
 ### Developer Resources
+- [C# IntelliSense Setup](CSharp-IntelliSense-Setup)
 - [Commands Reference](Commands-Reference)
 - [Configuration Guide](Configuration-Guide)
 - [API Reference](API-Reference)

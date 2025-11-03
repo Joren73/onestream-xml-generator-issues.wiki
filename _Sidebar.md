@@ -29,7 +29,6 @@
 * [Error Log Viewer](Error-Log-Viewer)
 * [Rule Synchronization](Rule-Synchronization)
 * [Connection Management](Premium-Features#connection-management)
-* [AI Assistant Setup](AI-Assistant-Setup)
 
 ## 📚 Reference
 * [Commands Reference](Commands-Reference)
@@ -37,7 +36,9 @@
 * [Keyboard Shortcuts](Commands-Reference#keyboard-shortcuts)
 
 ## 🛠️ Developer Resources
+* [C# IntelliSense Setup](CSharp-IntelliSense-Setup)
 * [API Reference](API-Reference)
+* [Git Integration](Git-Integration)
 * [File Structure](Free-Features#file-organization--management)
 * [Metadata Schema](Free-Features#metadata-management)
 
